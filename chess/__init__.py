@@ -3555,9 +3555,10 @@ class Board(BaseBoard):
     def _reduces_castling_rights(self, move: Move) -> bool:
         castling_rights = self.clean_castling_rights()
         touched = BB_SQUARES[move.from_square] ^ BB_SQUARES[move.to_square]
-        return bool(touched & castling_rights or
-                    castling_rights & BB_RANK_1 and touched & self.kings & self.occupied_co[WHITE] & ~self._effective_promoted() or
-                    castling_rights & BB_RANK_8 and touched & self.kings & self.occupied_co[BLACK] & ~self._effective_promoted())
+        touches_castling_rook = touched & castling_rights
+        white_king_moves = castling_rights & BB_RANK_1 and touched & self.kings & self.occupied_co[WHITE] & ~self._effective_promoted()
+        black_king_moves = castling_rights & BB_RANK_8 and touched & self.kings & self.occupied_co[BLACK] & ~self._effective_promoted()
+        return bool(touches_castling_rook or white_king_moves or black_king_moves)
 
     def is_irreversible(self, move: Move) -> bool:
         """
