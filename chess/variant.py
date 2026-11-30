@@ -407,6 +407,14 @@ class RacingKingsBoard(chess.Board):
     def has_insufficient_material(self, color: chess.Color) -> bool:
         return False
 
+    def _has_too_much_material(self, ours: chess.Bitboard) -> bool:
+        # Racing Kings starts with two knights, bishops and rooks and one
+        # queen per side, so any more than that is impossible.
+        return (chess.popcount(self.knights & ours) > 2 or
+                chess.popcount(self.bishops & ours) > 2 or
+                chess.popcount(self.rooks & ours) > 2 or
+                chess.popcount(self.queens & ours) > 1)
+
     def status(self) -> chess.Status:
         status = chess.STATUS_VALID
         if self.castling_rights:
@@ -417,10 +425,7 @@ class RacingKingsBoard(chess.Board):
             status |= chess.STATUS_VARIANT
         for color in chess.COLORS:
             ours = self.occupied_co[color]
-            if (chess.popcount(self.knights & ours) > 2 or
-                    chess.popcount(self.bishops & ours) > 2 or
-                    chess.popcount(self.rooks & ours) > 2 or
-                    chess.popcount(self.queens & ours) > 1):
+            if self._has_too_much_material(ours):
                 status |= chess.STATUS_TOO_MUCH_MATERIAL
         if self.is_check():
             status |= chess.STATUS_IMPOSSIBLE_CHECK
