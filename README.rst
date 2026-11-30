@@ -57,6 +57,36 @@ Requires Python 3.11+. Download and install the latest release:
 
     pip install chess
 
+Building from source and running the tests
+------------------------------------------
+
+Requires Python 3.11+ and Git. Clone the repository and create a virtual
+environment:
+
+::
+
+    git clone https://github.com/eyurekli/python-chess.git
+    cd python-chess
+    python3 -m venv .venv            # on Windows: py -m venv .venv
+
+Activate the virtual environment:
+
+::
+
+    source .venv/bin/activate        # macOS / Linux
+    source .venv/Scripts/activate    # Windows (Git Bash)
+    .venv\Scripts\activate           # Windows (cmd / PowerShell)
+
+Install the package in editable mode and run the test suite:
+
+::
+
+    pip install -e .
+    python -m unittest test.py
+
+All tests should pass. Some tests are skipped automatically when optional
+external chess engines (e.g. Stockfish) or tablebase files are not installed.
+
 
 `Documentation <https://python-chess.readthedocs.io/en/latest/>`__
 --------------------------------------------------------------------
